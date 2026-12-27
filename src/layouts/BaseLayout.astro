@@ -1,0 +1,160 @@
+---
+import '../styles/global.css';
+import { withBase } from '../lib/paths';
+
+interface Props {
+  titleEn: string;
+  titleZh?: string;
+  description?: string;
+  activeNav?: 'home' | 'works' | 'writing' | 'notes' | 'curio';
+  hasMath?: boolean;
+}
+
+const {
+  titleEn,
+  titleZh = titleEn,
+  description = 'Rook Garden — Personal digital garden, works, essays, and study notes.',
+  activeNav = 'home',
+  hasMath = false,
+} = Astro.props;
+
+const navItems = [
+  { id: 'home', href: '/', en: 'Garden', zh: '序' },
+  { id: 'works', href: '/works/', en: 'Works', zh: '成果' },
+  { id: 'writing', href: '/writing/', en: 'Writing', zh: '文章' },
+  { id: 'notes', href: '/notes/', en: 'Notes', zh: '笔记' },
+  { id: 'curio', href: '/curio/', en: 'Curio', zh: '拾遗' },
+];
+---
+
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>{titleEn} · Rook Garden</title>
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/svg+xml" href={withBase('/favicon.svg')} />
+    {
+      hasMath && (
+        <link
+          rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.css"
+          crossorigin="anonymous"
+        />
+      )
+    }
+    <script is:inline>
+      (function () {
+        try {
+          const saved = JSON.parse(localStorage.getItem('rook-garden-view') || 'null');
+          if (Array.isArray(saved)) {
+            if (saved[0] === 'en' || saved[0] === 'zh-CN') {
+              document.documentElement.lang = saved[0];
+            }
+            if (saved[1]) {
+              document.documentElement.classList.add('light');
+            }
+          }
+        } catch (_) {}
+      })();
+    </script>
+  </head>
+  <body id="top" data-title-en={`${titleEn} · Rook Garden`} data-title-zh={`${titleZh} · Rook Garden`}>
+    <header class="site-header">
+      <div class="shell header-inner">
+        <a class="brand" href={withBase('/')}>
+          <span class="brand-mark">Rook Garden.</span>
+        </a>
+
+        <nav class="nav-links" aria-label="Main navigation">
+          {
+            navItems.map((item) => (
+              <a href={withBase(item.href)} class={activeNav === item.id ? 'active' : ''}>
+                <span lang="en">{item.en}</span>
+                <span lang="zh-CN">{item.zh}</span>
+              </a>
+            ))
+          }
+        </nav>
+
+        <div class="switch">
+          <button id="language" type="button" aria-label="Switch language">
+            <span lang="en">中文</span>
+            <span lang="zh-CN">EN</span>
+          </button>
+          <button id="theme" type="button" aria-label="Switch theme">☼</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="shell">
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <div class="shell">
+        <div class="footer-motif" aria-hidden="true">
+          <svg viewBox="0 0 220 26" width="160" height="20" fill="none">
+            <path d="M10 18 Q55 12 110 18 T210 16" stroke="currentColor" stroke-width="0.9" opacity="0.45" />
+            <path d="M88 10 q4 -4 8 0 q4 -4 8 0" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" opacity="0.7" />
+            <path d="M112 7 q3 -3 6 0 q3 -3 6 0" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" opacity="0.55" />
+            <path d="M128 11 q2.5 -2.5 5 0 q2.5 -2.5 5 0" stroke="currentColor" stroke-width="1" stroke-linecap="round" opacity="0.45" />
+          </svg>
+        </div>
+        <div class="footer-inner">
+          <div>© 2026 Rook Garden</div>
+          <div class="footer-links">
+            <a href="#top">
+              <span lang="en">Top ↑</span>
+              <span lang="zh-CN">回到顶部 ↑</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <script is:inline>
+      (function () {
+        const root = document.documentElement;
+        const langBtn = document.getElementById('language');
+        const themeBtn = document.getElementById('theme');
+
+        function applyView(lang, light) {
+          root.lang = lang;
+          root.classList.toggle('light', light);
+          if (themeBtn) {
+            themeBtn.textContent = light ? '☾' : '☼';
+            themeBtn.setAttribute('aria-label', lang === 'en' ? 'Switch theme' : '切换深浅主题');
+          }
+          if (langBtn) {
+            langBtn.setAttribute('aria-label', lang === 'en' ? 'Switch to Chinese' : '切换至英文');
+          }
+          const tEn = document.body.getAttribute('data-title-en');
+          const tZh = document.body.getAttribute('data-title-zh');
+          if (lang === 'zh-CN' && tZh) document.title = tZh;
+          if (lang === 'en' && tEn) document.title = tEn;
+
+          try {
+            localStorage.setItem('rook-garden-view', JSON.stringify([lang, light]));
+          } catch (_) {}
+        }
+
+        const initialLang = root.lang === 'en' ? 'en' : 'zh-CN';
+        const initialLight = root.classList.contains('light');
+        applyView(initialLang, initialLight);
+
+        if (langBtn) {
+          langBtn.addEventListener('click', function () {
+            applyView(root.lang === 'en' ? 'zh-CN' : 'en', root.classList.contains('light'));
+          });
+        }
+        if (themeBtn) {
+          themeBtn.addEventListener('click', function () {
+            applyView(root.lang, !root.classList.contains('light'));
+          });
+        }
+      })();
+    </script>
+  </body>
+</html>

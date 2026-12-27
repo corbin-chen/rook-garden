@@ -1,0 +1,81 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { withBase } from '../lib/paths';
+---
+
+<BaseLayout titleEn="Curio" titleZh="拾遗" activeNav="curio">
+  <section class="page-banner">
+    <img class="page-banner-bg" src={withBase('/images/photo-mist-water.jpg')} alt="" aria-hidden="true" />
+    <div class="page-banner-inner">
+      <h1>
+        <span lang="en">Curio</span>
+        <span lang="zh-CN">拾遗</span>
+      </h1>
+    </div>
+  </section>
+
+  <section class="curio-body">
+    <div class="excerpt-card">
+      <svg class="birds-small" viewBox="0 0 90 22" width="72" height="18" fill="none" aria-hidden="true">
+        <path d="M4 15 q5 -5 10 0 q5 -5 10 0" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" opacity="0.65" />
+        <path d="M32 9 q4 -4 8 0 q4 -4 8 0" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" opacity="0.5" />
+        <path d="M56 14 q3.5 -3.5 7 0 q3.5 -3.5 7 0" stroke="currentColor" stroke-width="1" stroke-linecap="round" opacity="0.4" />
+      </svg>
+
+      <blockquote>
+        <span lang="en">
+          “To know why someone accepts a seemingly unfair deal, first ask: if they shake their head, what does the other side actually lose?”
+        </span>
+        <span lang="zh-CN">
+          “要弄清一个人为什么接受一笔看似不公平的交易，恐怕还得先问一句，他若拒绝，对方会损失什么？”
+        </span>
+      </blockquote>
+      <div class="quote-src">
+        — <span lang="en">Abstract Commodities</span><span lang="zh-CN">《抽象商品》</span>
+      </div>
+    </div>
+
+    <p class="wip-note">
+      <span lang="en">Still taking shape — left quiet for now.</span>
+      <span lang="zh-CN">尚在笔端，暂且留白。</span>
+    </p>
+  </section>
+</BaseLayout>
+
+<style>
+  .curio-body {
+    max-width: 66ch;
+    padding-top: 12px;
+  }
+
+  .excerpt-card {
+    padding: 30px 32px;
+    border-radius: 12px;
+    border: 1px solid var(--line);
+    background: color-mix(in srgb, var(--paper-2) 65%, transparent);
+  }
+
+  .birds-small {
+    display: block;
+    color: var(--mist);
+    margin-bottom: 16px;
+  }
+
+  blockquote {
+    margin: 0 0 14px;
+    font: italic 20px/1.75 var(--ui);
+    color: var(--ink-strong);
+  }
+
+  .quote-src {
+    font: 13px var(--mono);
+    color: var(--fine);
+  }
+
+  .wip-note {
+    margin: 28px 0 0;
+    font-size: 14.5px;
+    color: var(--fine);
+    font-style: italic;
+  }
+</style>

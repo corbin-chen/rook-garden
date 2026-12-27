@@ -1,0 +1,171 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+import { withBase } from '../../lib/paths';
+
+const works = (await getCollection('works')).sort((a, b) => a.data.order - b.data.order);
+---
+
+<BaseLayout titleEn="Works" titleZh="成果" activeNav="works">
+  <section class="page-banner">
+    <img class="page-banner-bg" src={withBase('/images/photo-fog-hills.jpg')} alt="" aria-hidden="true" />
+    <div class="page-banner-inner">
+      <h1>
+        <span lang="en">Works</span>
+        <span lang="zh-CN">成果</span>
+      </h1>
+    </div>
+  </section>
+
+  <section class="archive-list">
+    {
+      works.map((entry) => (
+        <article class="card archive-item">
+          <a
+            class="archive-link"
+            href={withBase(entry.data.pdfUrl)}
+            target="_blank"
+            rel="noreferrer"
+          >
+            <div class="archive-left">
+              <div class="archive-meta">
+                <span class="cat-text">
+                  <span lang="en">{entry.data.categoryEn}</span>
+                  <span lang="zh-CN">{entry.data.categoryZh}</span>
+                </span>
+                <time>{entry.data.date}</time>
+                <span class="pdf-badge">PDF ↗</span>
+              </div>
+              <h2>
+                <span lang="en">{entry.data.titleEn}</span>
+                <span lang="zh-CN">{entry.data.titleZh}</span>
+              </h2>
+              {entry.data.cowork && <div class="cowork-line">{entry.data.cowork}</div>}
+              <p>
+                <span lang="en">{entry.data.excerptEn}</span>
+                <span lang="zh-CN">{entry.data.excerptZh}</span>
+              </p>
+            </div>
+            <div class="archive-paper">
+              <img src={withBase(entry.data.cover)} alt={entry.data.titleEn} loading="lazy" />
+            </div>
+          </a>
+        </article>
+      ))
+    }
+  </section>
+
+  <p class="wip-note">
+    <span lang="en">More to follow.</span>
+    <span lang="zh-CN">未完待续。</span>
+  </p>
+</BaseLayout>
+
+<style>
+  .archive-list {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+  }
+
+  .archive-link {
+    display: grid;
+    grid-template-columns: 1fr 270px;
+    gap: 24px;
+    align-items: stretch;
+  }
+
+  .archive-left {
+    padding: 26px 28px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .archive-meta {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 10px;
+    font: 12.5px var(--mono);
+    color: var(--fine);
+  }
+
+  .cat-text {
+    color: var(--mist);
+  }
+
+  .pdf-badge {
+    color: var(--sun);
+  }
+
+  .archive-left h2 {
+    font-size: 23px;
+    line-height: 1.35;
+    margin-bottom: 10px;
+  }
+
+  .cowork-line {
+    font: italic 14px var(--ui);
+    color: var(--fine);
+    margin: -4px 0 10px;
+  }
+
+  .archive-item:hover h2 {
+    color: var(--green);
+  }
+
+  .archive-left p {
+    margin: 0;
+    color: var(--fine);
+    font-size: 15px;
+  }
+
+  .archive-paper {
+    border-left: 1px solid var(--line);
+    background: color-mix(in srgb, var(--paper-3) 85%, #1d2428);
+    padding: 14px 14px 0;
+    overflow: hidden;
+    display: flex;
+    align-items: flex-end;
+  }
+
+  .archive-paper img {
+    width: 100%;
+    height: 196px;
+    object-fit: cover;
+    object-position: top center;
+    border-radius: 5px 5px 0 0;
+    display: block;
+    box-shadow: 0 -2px 16px rgba(0, 0, 0, 0.25);
+    filter: brightness(0.92) sepia(0.08);
+    transition: transform 0.45s ease, filter 0.3s ease;
+  }
+
+  :root.light .archive-paper img {
+    filter: brightness(0.99) sepia(0.03);
+  }
+
+  .archive-item:hover .archive-paper img {
+    transform: translateY(-4px);
+    filter: brightness(0.98) sepia(0.03);
+  }
+
+  .wip-note {
+    margin: 30px 0 0;
+    font-size: 14px;
+    color: var(--fine);
+    font-style: italic;
+  }
+
+  @media (max-width: 780px) {
+    .archive-link {
+      grid-template-columns: 1fr;
+    }
+
+    .archive-paper {
+      border-left: 0;
+      border-top: 1px solid var(--line);
+    }
+  }
+</style>

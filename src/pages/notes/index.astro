@@ -1,0 +1,36 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { withBase } from '../../lib/paths';
+---
+
+<BaseLayout titleEn="Notes" titleZh="笔记" activeNav="notes">
+  <section class="page-banner">
+    <img class="page-banner-bg" src={withBase('/images/photo-mist-sea.jpg')} alt="" aria-hidden="true" />
+    <div class="page-banner-inner">
+      <h1>
+        <span lang="en">Notes</span>
+        <span lang="zh-CN">笔记</span>
+      </h1>
+    </div>
+  </section>
+
+  <section class="empty-state">
+    <p>
+      <span lang="en">Still taking shape — left quiet for now.</span>
+      <span lang="zh-CN">尚在笔端，暂且留白。</span>
+    </p>
+  </section>
+</BaseLayout>
+
+<style>
+  .empty-state {
+    padding: 40px 0 60px;
+  }
+
+  .empty-state p {
+    margin: 0;
+    font-size: 16px;
+    color: var(--fine);
+    font-style: italic;
+  }
+</style>
