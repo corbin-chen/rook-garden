@@ -62,34 +62,60 @@ const essays = (await getCollection('writing')).sort((a, b) => a.data.order - b.
     <div class="pieces-grid">
       {
         works.map((entry) => (
-          <a
-            class="card piece-card"
-            href={withBase(entry.data.pdfUrl)}
-            target="_blank"
-            rel="noreferrer"
-          >
-            <div class="card-media is-paper">
-              <img src={withBase(entry.data.cover)} alt={entry.data.titleEn} loading="lazy" />
-            </div>
-            <div class="card-body piece-body">
-              <div class="row-meta">
-                <span class="cat-text">
-                  <span lang="en">{entry.data.categoryEn}</span>
-                  <span lang="zh-CN">{entry.data.categoryZh}</span>
-                </span>
-                <span class="pdf-badge">PDF ↗</span>
+          <article class="card piece-card">
+            <a
+              class="piece-main-link"
+              href={withBase(entry.data.pdfUrl)}
+              target="_blank"
+              rel="noreferrer"
+            >
+              <div class="card-media is-paper">
+                <img src={withBase(entry.data.cover)} alt={entry.data.titleEn} loading="lazy" />
               </div>
-              <h3>
-                <span lang="en">{entry.data.titleEn}</span>
-                <span lang="zh-CN">{entry.data.titleZh}</span>
-              </h3>
-              {entry.data.cowork && <div class="cowork-line">{entry.data.cowork}</div>}
-              <p class="card-desc">
-                <span lang="en">{entry.data.excerptEn}</span>
-                <span lang="zh-CN">{entry.data.excerptZh}</span>
-              </p>
-            </div>
-          </a>
+              <div class="card-body piece-body">
+                <div class="row-meta">
+                  <span class="cat-text">
+                    <span lang="en">{entry.data.categoryEn}</span>
+                    <span lang="zh-CN">{entry.data.categoryZh}</span>
+                  </span>
+                  <span class="pdf-badge">PDF ↗</span>
+                </div>
+                <h3>
+                  <span lang="en">{entry.data.titleEn}</span>
+                  <span lang="zh-CN">{entry.data.titleZh}</span>
+                </h3>
+                {entry.data.cowork && <div class="cowork-line">{entry.data.cowork}</div>}
+                <p class="card-desc">
+                  <span lang="en">{entry.data.excerptEn}</span>
+                  <span lang="zh-CN">{entry.data.excerptZh}</span>
+                </p>
+              </div>
+            </a>
+            {(entry.data.bookletUrl || entry.data.audioUrl) && (
+              <div class="attachments">
+                {entry.data.bookletUrl && (
+                  <a
+                    class="att-link"
+                    href={withBase(entry.data.bookletUrl)}
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    <span lang="en">{entry.data.bookletEn ?? 'Booklet (PDF)'} ↗</span>
+                    <span lang="zh-CN">{entry.data.bookletZh ?? '番外纪念册 (PDF)'} ↗</span>
+                  </a>
+                )}
+                {entry.data.audioUrl && (
+                  <div class="att-audio">
+                    <span class="att-label">
+                      <span lang="en">{entry.data.audioEn ?? 'Soundtrack'}</span>
+                      <span lang="zh-CN">{entry.data.audioZh ?? '番外音乐'}</span>
+                    </span>
+                    <audio controls preload="metadata" src={withBase(entry.data.audioUrl)}></audio>
+                  </div>
+                )}
+              </div>
+            )}
+          </article>
         ))
       }
     </div>
@@ -290,6 +316,52 @@ const essays = (await getCollection('writing')).sort((a, b) => a.data.order - b.
   .piece-card {
     display: flex;
     flex-direction: column;
+  }
+
+  .piece-main-link {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+  }
+
+  .attachments {
+    padding: 14px 22px 18px;
+    border-top: 1px dashed var(--line);
+    background: color-mix(in srgb, var(--paper) 42%, transparent);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .att-link {
+    display: inline-flex;
+    align-items: center;
+    font: 13px var(--mono);
+    color: var(--sun);
+    width: fit-content;
+  }
+
+  .att-link:hover {
+    color: var(--green);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+  .att-audio {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .att-label {
+    font: 12px var(--mono);
+    color: var(--fine);
+  }
+
+  .att-audio audio {
+    width: 100%;
+    height: 34px;
+    opacity: 0.9;
   }
 
   .piece-body {

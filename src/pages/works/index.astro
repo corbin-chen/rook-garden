@@ -50,6 +50,30 @@ const works = (await getCollection('works')).sort((a, b) => a.data.order - b.dat
               <img src={withBase(entry.data.cover)} alt={entry.data.titleEn} loading="lazy" />
             </div>
           </a>
+          {(entry.data.bookletUrl || entry.data.audioUrl) && (
+            <div class="attachments">
+              {entry.data.bookletUrl && (
+                <a
+                  class="att-link"
+                  href={withBase(entry.data.bookletUrl)}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  <span lang="en">{entry.data.bookletEn ?? 'Booklet (PDF)'} ↗</span>
+                  <span lang="zh-CN">{entry.data.bookletZh ?? '番外纪念册 (PDF)'} ↗</span>
+                </a>
+              )}
+              {entry.data.audioUrl && (
+                <div class="att-audio">
+                  <span class="att-label">
+                    <span lang="en">{entry.data.audioEn ?? 'Soundtrack'}</span>
+                    <span lang="zh-CN">{entry.data.audioZh ?? '番外原声'}</span>
+                  </span>
+                  <audio controls preload="metadata" src={withBase(entry.data.audioUrl)}></audio>
+                </div>
+              )}
+            </div>
+          )}
         </article>
       ))
     }
@@ -156,6 +180,49 @@ const works = (await getCollection('works')).sort((a, b) => a.data.order - b.dat
     font-size: 14px;
     color: var(--fine);
     font-style: italic;
+  }
+
+  .attachments {
+    padding: 16px 28px 18px;
+    border-top: 1px dashed var(--line);
+    background: color-mix(in srgb, var(--paper) 42%, transparent);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+
+  .att-link {
+    font: 13.5px var(--mono);
+    color: var(--sun);
+  }
+
+  .att-link:hover {
+    color: var(--green);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+  .att-audio {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex: 1;
+    min-width: 260px;
+    max-width: 440px;
+  }
+
+  .att-label {
+    font: 12.5px var(--mono);
+    color: var(--fine);
+    white-space: nowrap;
+  }
+
+  .att-audio audio {
+    width: 100%;
+    height: 34px;
+    opacity: 0.92;
   }
 
   @media (max-width: 780px) {
