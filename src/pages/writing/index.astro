@@ -3,7 +3,12 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import { getCollection } from 'astro:content';
 import { withBase } from '../../lib/paths';
 
-const essays = (await getCollection('writing')).sort((a, b) => b.data.date.localeCompare(a.data.date));
+const allWriting = (await getCollection('writing')).sort((a, b) =>
+  b.data.date.localeCompare(a.data.date)
+);
+
+const commentary = allWriting.filter((e) => e.data.section === 'commentary');
+const creative = allWriting.filter((e) => e.data.section === 'creative');
 ---
 
 <BaseLayout titleEn="Writing" titleZh="文章" activeNav="writing">
@@ -17,50 +22,117 @@ const essays = (await getCollection('writing')).sort((a, b) => b.data.date.local
     </div>
   </section>
 
-  <section class="archive-list">
-    {
-      essays.map((entry) => (
-        <article class="card archive-item">
-          <a
-            class="archive-link"
-            href={withBase(entry.data.pdfUrl)}
-            target="_blank"
-            rel="noreferrer"
-          >
-            <div class="archive-left">
-              <div class="archive-meta">
-                <span class="cat-text">
-                  <span lang="en">{entry.data.categoryEn}</span>
-                  <span lang="zh-CN">{entry.data.categoryZh}</span>
-                </span>
-                <time>{entry.data.date}</time>
-                <span class="pdf-badge">PDF ↗</span>
+  <!-- Section 1: Commentary & Course Essays -->
+  <section class="writing-section">
+    <div class="section-head">
+      <h2>
+        <span lang="en">Essays &amp; Commentary</span>
+        <span lang="zh-CN">短论</span>
+      </h2>
+    </div>
+
+    <div class="archive-list">
+      {
+        commentary.map((entry) => (
+          <article class="card archive-item">
+            <a
+              class="archive-link"
+              href={withBase(entry.data.pdfUrl)}
+              target="_blank"
+              rel="noreferrer"
+            >
+              <div class="archive-left">
+                <div class="archive-meta">
+                  <span class="cat-text">
+                    <span lang="en">{entry.data.categoryEn}</span>
+                    <span lang="zh-CN">{entry.data.categoryZh}</span>
+                  </span>
+                  <time>{entry.data.date}</time>
+                  <span class="pdf-badge">PDF ↗</span>
+                </div>
+                <h3>
+                  <span lang="en">{entry.data.titleEn}</span>
+                  <span lang="zh-CN">{entry.data.titleZh}</span>
+                </h3>
+                <p>
+                  <span lang="en">{entry.data.excerptEn}</span>
+                  <span lang="zh-CN">{entry.data.excerptZh}</span>
+                </p>
               </div>
-              <h2>
-                <span lang="en">{entry.data.titleEn}</span>
-                <span lang="zh-CN">{entry.data.titleZh}</span>
-              </h2>
-              <p>
-                <span lang="en">{entry.data.excerptEn}</span>
-                <span lang="zh-CN">{entry.data.excerptZh}</span>
-              </p>
-            </div>
-            <div class="archive-paper">
-              <img src={withBase(entry.data.cover)} alt={entry.data.titleEn} loading="lazy" />
-            </div>
-          </a>
-        </article>
-      ))
-    }
+              <div class="archive-paper">
+                <img src={withBase(entry.data.cover)} alt={entry.data.titleEn} loading="lazy" />
+              </div>
+            </a>
+          </article>
+        ))
+      }
+    </div>
   </section>
 
-  <p class="wip-note">
-    <span lang="en">More to follow.</span>
-    <span lang="zh-CN">未完待续。</span>
-  </p>
+  <!-- Section 2: Prose & Fiction -->
+  <section class="writing-section">
+    <div class="section-head">
+      <h2>
+        <span lang="en">Prose &amp; Fiction</span>
+        <span lang="zh-CN">随笔与小说</span>
+      </h2>
+    </div>
+
+    {
+      creative.length > 0 ? (
+        <div class="archive-list">
+          {creative.map((entry) => (
+            <article class="card archive-item">
+              <a
+                class="archive-link"
+                href={withBase(entry.data.pdfUrl)}
+                target="_blank"
+                rel="noreferrer"
+              >
+                <div class="archive-left">
+                  <div class="archive-meta">
+                    <span class="cat-text">
+                      <span lang="en">{entry.data.categoryEn}</span>
+                      <span lang="zh-CN">{entry.data.categoryZh}</span>
+                    </span>
+                    <time>{entry.data.date}</time>
+                    <span class="pdf-badge">PDF ↗</span>
+                  </div>
+                  <h3>
+                    <span lang="en">{entry.data.titleEn}</span>
+                    <span lang="zh-CN">{entry.data.titleZh}</span>
+                  </h3>
+                  <p>
+                    <span lang="en">{entry.data.excerptEn}</span>
+                    <span lang="zh-CN">{entry.data.excerptZh}</span>
+                  </p>
+                </div>
+                <div class="archive-paper">
+                  <img src={withBase(entry.data.cover)} alt={entry.data.titleEn} loading="lazy" />
+                </div>
+              </a>
+            </article>
+          ))}
+        </div>
+      ) : (
+        <p class="wip-note">
+          <span lang="en">Still taking shape — left quiet for now.</span>
+          <span lang="zh-CN">尚在笔端，暂且留白。</span>
+        </p>
+      )
+    }
+  </section>
 </BaseLayout>
 
 <style>
+  .writing-section {
+    margin-bottom: 52px;
+  }
+
+  .writing-section:last-child {
+    margin-bottom: 0;
+  }
+
   .archive-list {
     display: flex;
     flex-direction: column;
@@ -98,13 +170,13 @@ const essays = (await getCollection('writing')).sort((a, b) => b.data.date.local
     color: var(--sun);
   }
 
-  .archive-left h2 {
+  .archive-left h3 {
     font-size: 23px;
     line-height: 1.35;
     margin-bottom: 10px;
   }
 
-  .archive-item:hover h2 {
+  .archive-item:hover h3 {
     color: var(--green);
   }
 
@@ -145,8 +217,8 @@ const essays = (await getCollection('writing')).sort((a, b) => b.data.date.local
   }
 
   .wip-note {
-    margin: 30px 0 0;
-    font-size: 14px;
+    margin: 8px 0 0;
+    font-size: 15px;
     color: var(--fine);
     font-style: italic;
   }

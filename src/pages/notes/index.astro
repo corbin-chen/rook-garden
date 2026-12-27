@@ -14,8 +14,27 @@ import { withBase } from '../../lib/paths';
     </div>
   </section>
 
-  <section class="empty-state">
-    <p>
+  <section class="notes-section">
+    <div class="section-head">
+      <h2>
+        <span lang="en">Course Notes</span>
+        <span lang="zh-CN">课堂笔记汇总</span>
+      </h2>
+    </div>
+    <p class="wip-note">
+      <span lang="en">Still taking shape — left quiet for now.</span>
+      <span lang="zh-CN">尚在笔端，暂且留白。</span>
+    </p>
+  </section>
+
+  <section class="notes-section">
+    <div class="section-head">
+      <h2>
+        <span lang="en">Topic &amp; Reading Notes</span>
+        <span lang="zh-CN">专题与阅读札记</span>
+      </h2>
+    </div>
+    <p class="wip-note">
       <span lang="en">Still taking shape — left quiet for now.</span>
       <span lang="zh-CN">尚在笔端，暂且留白。</span>
     </p>
@@ -23,13 +42,17 @@ import { withBase } from '../../lib/paths';
 </BaseLayout>
 
 <style>
-  .empty-state {
-    padding: 40px 0 60px;
+  .notes-section {
+    margin-bottom: 52px;
   }
 
-  .empty-state p {
-    margin: 0;
-    font-size: 16px;
+  .notes-section:last-child {
+    margin-bottom: 0;
+  }
+
+  .wip-note {
+    margin: 8px 0 0;
+    font-size: 15px;
     color: var(--fine);
     font-style: italic;
   }

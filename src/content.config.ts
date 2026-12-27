@@ -26,6 +26,7 @@ const writing = defineCollection({
     excerptEn: z.string(),
     excerptZh: z.string(),
     date: z.string(),
+    section: z.enum(['commentary', 'creative']).default('commentary'),
     categoryEn: z.string(),
     categoryZh: z.string(),
     pdfUrl: z.string(),
