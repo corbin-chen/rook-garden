@@ -3,7 +3,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import { getCollection } from 'astro:content';
 import { withBase } from '../../lib/paths';
 
-const works = (await getCollection('works')).sort((a, b) => a.data.order - b.data.order);
+const works = (await getCollection('works')).sort((a, b) => b.data.date.localeCompare(a.data.date));
 ---
 
 <BaseLayout titleEn="Works" titleZh="成果" activeNav="works">

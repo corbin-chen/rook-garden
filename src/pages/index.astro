@@ -3,8 +3,8 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import { getCollection } from 'astro:content';
 import { withBase } from '../lib/paths';
 
-const works = (await getCollection('works')).sort((a, b) => a.data.order - b.data.order);
-const essays = (await getCollection('writing')).sort((a, b) => a.data.order - b.data.order);
+const works = (await getCollection('works')).sort((a, b) => b.data.date.localeCompare(a.data.date));
+const essays = (await getCollection('writing')).sort((a, b) => b.data.date.localeCompare(a.data.date));
 ---
 
 <BaseLayout titleEn="Garden" titleZh="序" activeNav="home">
@@ -74,9 +74,12 @@ const essays = (await getCollection('writing')).sort((a, b) => a.data.order - b.
               </div>
               <div class="card-body piece-body">
                 <div class="row-meta">
-                  <span class="cat-text">
-                    <span lang="en">{entry.data.categoryEn}</span>
-                    <span lang="zh-CN">{entry.data.categoryZh}</span>
+                  <span class="meta-left">
+                    <span class="cat-text">
+                      <span lang="en">{entry.data.categoryEn}</span>
+                      <span lang="zh-CN">{entry.data.categoryZh}</span>
+                    </span>
+                    <time>{entry.data.date}</time>
                   </span>
                   <span class="pdf-badge">PDF ↗</span>
                 </div>
@@ -122,9 +125,12 @@ const essays = (await getCollection('writing')).sort((a, b) => a.data.order - b.
             </div>
             <div class="card-body piece-body">
               <div class="row-meta">
-                <span class="cat-text">
-                  <span lang="en">{entry.data.categoryEn}</span>
-                  <span lang="zh-CN">{entry.data.categoryZh}</span>
+                <span class="meta-left">
+                  <span class="cat-text">
+                    <span lang="en">{entry.data.categoryEn}</span>
+                    <span lang="zh-CN">{entry.data.categoryZh}</span>
+                  </span>
+                  <time>{entry.data.date}</time>
                 </span>
                 <span class="pdf-badge">PDF ↗</span>
               </div>
@@ -354,6 +360,12 @@ const essays = (await getCollection('writing')).sort((a, b) => a.data.order - b.
     margin-bottom: 10px;
     font: 12px var(--mono);
     color: var(--fine);
+  }
+
+  .meta-left {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
   }
 
   .cat-text {
