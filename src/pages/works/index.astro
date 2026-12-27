@@ -50,30 +50,6 @@ const works = (await getCollection('works')).sort((a, b) => a.data.order - b.dat
               <img src={withBase(entry.data.cover)} alt={entry.data.titleEn} loading="lazy" />
             </div>
           </a>
-          {(entry.data.bookletUrl || entry.data.audioUrl) && (
-            <div class="attachments">
-              {entry.data.bookletUrl && (
-                <a
-                  class="att-link"
-                  href={withBase(entry.data.bookletUrl)}
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  <span lang="en">{entry.data.bookletEn ?? 'Booklet (PDF)'} ↗</span>
-                  <span lang="zh-CN">{entry.data.bookletZh ?? '番外纪念册 (PDF)'} ↗</span>
-                </a>
-              )}
-              {entry.data.audioUrl && (
-                <div class="att-audio">
-                  <span class="att-label">
-                    <span lang="en">{entry.data.audioEn ?? 'Soundtrack'}</span>
-                    <span lang="zh-CN">{entry.data.audioZh ?? '番外原声'}</span>
-                  </span>
-                  <audio controls preload="metadata" src={withBase(entry.data.audioUrl)}></audio>
-                </div>
-              )}
-            </div>
-          )}
         </article>
       ))
     }
