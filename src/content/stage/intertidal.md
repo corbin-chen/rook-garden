@@ -8,6 +8,6 @@ categoryEn: "Theater · Director"
 categoryZh: "戏剧导演"
 cowork: "RUC 话剧团 · 2026 春专"
 pdfUrl: "/pdfs/潮间带.pdf"
-cover: "/images/cover-intertidal-p1.png"
+cover: "/images/stage-intertidal.jpg"
 order: 3
 ---

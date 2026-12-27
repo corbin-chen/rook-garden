@@ -120,7 +120,7 @@ const essays = (await getCollection('writing')).sort((a, b) => b.data.date.local
             target="_blank"
             rel="noreferrer"
           >
-            <div class="card-media is-paper">
+            <div class={`card-media ${entry.data.section === 'creative' ? '' : 'is-paper'}`}>
               <img src={withBase(entry.data.cover)} alt={entry.data.titleEn} loading="lazy" />
             </div>
             <div class="card-body piece-body">

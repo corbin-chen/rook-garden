@@ -54,7 +54,7 @@ const plays = (await getCollection('stage')).sort((a, b) => b.data.date.localeCo
                   <span lang="zh-CN">{entry.data.excerptZh}</span>
                 </p>
               </div>
-              <div class="stage-paper">
+              <div class="stage-photo">
                 <img src={withBase(entry.data.cover)} alt={entry.data.titleEn} loading="lazy" />
               </div>
             </a>
@@ -181,34 +181,24 @@ const plays = (await getCollection('stage')).sort((a, b) => b.data.date.localeCo
     font-size: 15px;
   }
 
-  .stage-paper {
+  .stage-photo {
     border-left: 1px solid var(--line);
-    background: color-mix(in srgb, var(--paper-3) 85%, #1d2428);
-    padding: 14px 14px 0;
     overflow: hidden;
-    display: flex;
-    align-items: flex-end;
+    background: var(--paper-3);
   }
 
-  .stage-paper img {
+  .stage-photo img {
     width: 100%;
-    height: 196px;
+    height: 100%;
+    min-height: 200px;
     object-fit: cover;
-    object-position: top center;
-    border-radius: 5px 5px 0 0;
+    object-position: center 20%;
     display: block;
-    box-shadow: 0 -2px 16px rgba(0, 0, 0, 0.25);
-    filter: brightness(0.92) sepia(0.08);
-    transition: transform 0.45s ease, filter 0.3s ease;
+    transition: transform 0.55s ease;
   }
 
-  :root.light .stage-paper img {
-    filter: brightness(0.99) sepia(0.03);
-  }
-
-  .stage-item:hover .stage-paper img {
-    transform: translateY(-4px);
-    filter: brightness(0.98) sepia(0.03);
+  .stage-item:hover .stage-photo img {
+    transform: scale(1.04);
   }
 
   .attachments {
@@ -294,9 +284,10 @@ const plays = (await getCollection('stage')).sort((a, b) => b.data.date.localeCo
       grid-template-columns: 1fr;
     }
 
-    .stage-paper {
+    .stage-photo {
       border-left: 0;
       border-top: 1px solid var(--line);
+      aspect-ratio: 16 / 10;
     }
   }
 </style>
