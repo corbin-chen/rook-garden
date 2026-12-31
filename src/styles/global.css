@@ -110,11 +110,27 @@ html[lang="zh-CN"] [lang="en"] {
 
 .brand {
   display: inline-flex;
-  align-items: baseline;
+  align-items: center;
   gap: 10px;
   color: var(--ink-strong);
   text-decoration: none;
   white-space: nowrap;
+}
+
+.brand-logo {
+  display: inline-block;
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
+  background-color: var(--green);
+  -webkit-mask: var(--logo-url) center / contain no-repeat;
+  mask: var(--logo-url) center / contain no-repeat;
+  transition: background-color 0.25s ease, transform 0.35s ease;
+}
+
+.brand:hover .brand-logo {
+  background-color: var(--mist);
+  transform: rotate(-8deg);
 }
 
 .brand-mark {
